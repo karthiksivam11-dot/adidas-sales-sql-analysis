@@ -1,0 +1,440 @@
+
+### sql/02_data_cleaning.sql result #1
+null_retailer | null_date | null_region | null_state | null_city | null_product | null_price | null_units | null_sales | null_profit | null_method
+0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0
+
+### sql/02_data_cleaning.sql result #2
+duplicate_rows
+0
+
+### sql/02_data_cleaning.sql result #3
+product | row_count
+Men's aparel | 1
+Men's Apparel | 1605
+Women's Athletic Footwear | 1606
+Women's Apparel | 1608
+Women's Street Footwear | 1608
+Men's Athletic Footwear | 1610
+Men's Street Footwear | 1610
+
+### sql/02_data_cleaning.sql result #4
+retailer | retailer_id | invoice_date | region | state | city | product | price_per_unit | units_sold | total_sales | operating_profit | sales_method
+Foot Locker | 1185732 | 2021-06-05 | Midwest | Nebraska | Omaha | Women's Athletic Footwear | 35.0 | 0 | 0.0 | 0.0 | Outlet
+Foot Locker | 1185732 | 2021-06-11 | Midwest | Nebraska | Omaha | Women's Athletic Footwear | 30.0 | 0 | 0.0 | 0.0 | Outlet
+Foot Locker | 1185732 | 2021-06-05 | Midwest | Nebraska | Omaha | Women's Athletic Footwear | 33.0 | 0 | 0.0 | 0.0 | Online
+Foot Locker | 1185732 | 2021-06-11 | Midwest | Nebraska | Omaha | Women's Athletic Footwear | 27.0 | 0 | 0.0 | 0.0 | Online
+
+### sql/02_data_cleaning.sql result #5
+retailer | distinct_ids
+Kohl's | 4
+West Gear | 3
+Walmart | 3
+Sports Direct | 3
+Foot Locker | 3
+Amazon | 1
+
+### sql/02_data_cleaning.sql result #6
+sales_method | total_rows | mismatched_rows | pct_mismatched
+Online | 4889 | 3886 | 79.5
+Outlet | 3019 | 1872 | 62.0
+In-store | 1740 | 0 | 0.0
+
+### sql/02_data_cleaning.sql result #7
+mismatched_rows | reported_sales | recalculated_sales | reported_to_recalculated_ratio
+5758 | 3352938.0 | 33529375.0 | 0.1
+
+### sql/02_data_cleaning.sql result #8
+year_month | row_count
+2020-01 | 150
+2020-02 | 114
+2020-03 | 131
+2020-04 | 130
+2020-05 | 95
+2020-06 | 60
+2020-07 | 104
+2020-08 | 139
+2020-09 | 96
+2020-10 | 86
+2020-11 | 105
+2020-12 | 92
+2021-01 | 711
+2021-02 | 662
+2021-03 | 671
+2021-04 | 711
+2021-05 | 725
+2021-06 | 669
+2021-07 | 670
+2021-08 | 714
+2021-09 | 728
+2021-10 | 728
+2021-11 | 690
+2021-12 | 667
+
+### sql/02_data_cleaning.sql result #9
+raw_rows | clean_rows | rows_removed | distinct_products
+9648 | 9644 | 4 | 6
+
+### sql/03_exploratory_analysis.sql result #1
+total_transactions | first_date | last_date | total_units | total_sales | total_profit | overall_margin_pct | avg_sale_per_transaction
+9644 | 2020-01-01 | 2021-12-31 | 2478861 | 89990213.0 | 33213476.0 | 36.91 | 9331.0
+
+### sql/03_exploratory_analysis.sql result #2
+retailers | regions | states | cities | products | sales_methods
+6 | 5 | 50 | 52 | 6 | 3
+
+### sql/03_exploratory_analysis.sql result #3
+min_price | avg_price | max_price | min_units | avg_units | max_units | min_margin | avg_margin | max_margin
+7.0 | 45.22 | 110.00000000000001 | 6 | 257.0 | 1275 | 0.1 | 0.423 | 0.8
+
+### sql/03_exploratory_analysis.sql result #4
+sales_year | sales_method | transactions
+2020 | In-store | 287
+2020 | Online | 530
+2020 | Outlet | 485
+2021 | In-store | 1453
+2021 | Online | 4357
+2021 | Outlet | 2532
+
+### sql/03_exploratory_analysis.sql result #5
+sales_gap_flag | rows_count | reported_sales
+0 | 3886 | 86637275.0
+1 | 5758 | 3352938.0
+
+### sql/03_exploratory_analysis.sql result #6
+retailer | sales_method | transactions
+Amazon | Online | 540
+Amazon | Outlet | 291
+Amazon | In-store | 118
+Foot Locker | Online | 1393
+Foot Locker | Outlet | 791
+Foot Locker | In-store | 449
+Kohl's | Online | 576
+Kohl's | Outlet | 310
+Kohl's | In-store | 144
+Sports Direct | Online | 995
+Sports Direct | Outlet | 744
+Sports Direct | In-store | 293
+Walmart | Outlet | 301
+Walmart | Online | 288
+Walmart | In-store | 37
+West Gear | Online | 1095
+West Gear | In-store | 699
+West Gear | Outlet | 580
+
+### sql/04_business_analysis.sql result #1
+sales_year | transactions | units | total_sales | total_profit | margin_pct | avg_sale_per_transaction
+2020 | 1302 | 462349 | 18208068.0 | 6337566.0 | 34.81 | 13985.0
+2021 | 8342 | 2016512 | 71782145.0 | 26875910.0 | 37.44 | 8605.0
+
+### sql/04_business_analysis.sql result #2
+retailer | total_sales | total_profit | margin_pct | units
+West Gear | 24296433.0 | 8566787.0 | 35.26 | 625262
+Foot Locker | 22009472.0 | 8072212.0 | 36.68 | 604369
+Sports Direct | 18247100.0 | 7433295.0 | 40.74 | 557640
+Kohl's | 10211475.0 | 3681125.0 | 36.05 | 287375
+Amazon | 7769891.0 | 2881850.0 | 37.09 | 197990
+Walmart | 7455841.0 | 2578205.0 | 34.58 | 206225
+
+### sql/04_business_analysis.sql result #3
+region | total_sales | total_profit | margin_pct | pct_of_total_sales
+West | 26994318.0 | 8960941.0 | 33.2 | 30.0
+Northeast | 18632407.0 | 6802059.0 | 36.51 | 20.7
+Southeast | 16317124.0 | 6055542.0 | 37.11 | 18.13
+South | 14466318.0 | 6113800.0 | 42.26 | 16.08
+Midwest | 13580046.0 | 5281135.0 | 38.89 | 15.09
+
+### sql/04_business_analysis.sql result #4
+state | region | total_sales | total_profit | margin_pct
+New York | Northeast | 6422904.0 | 2332982.0 | 36.32
+California | West | 6017413.0 | 1930117.0 | 32.08
+Florida | Southeast | 5928371.0 | 2092621.0 | 35.3
+Texas | South | 4635975.0 | 1868820.0 | 40.31
+South Carolina | Southeast | 2928564.0 | 1132424.0 | 38.67
+Washington | West | 2633072.0 | 699140.0 | 26.55
+North Carolina | Southeast | 2395653.0 | 975642.0 | 40.73
+Louisiana | South | 2375078.0 | 941723.0 | 39.65
+Hawaii | West | 2228246.0 | 584979.0 | 26.25
+Virginia | Southeast | 2157504.0 | 771943.0 | 35.78
+
+### sql/04_business_analysis.sql result #5
+state | region | total_sales
+Nebraska | Midwest | 592904.0
+Minnesota | Midwest | 737807.0
+Iowa | Midwest | 742401.0
+Wisconsin | Midwest | 772747.0
+North Dakota | Midwest | 773558.0
+
+### sql/04_business_analysis.sql result #6
+city | state | total_sales | total_profit
+New York | New York | 3980124.0 | 1389997.0
+San Francisco | California | 3453922.0 | 1025625.0
+Miami | Florida | 3160086.0 | 1216862.0
+Charleston | South Carolina | 2928564.0 | 1132424.0
+Orlando | Florida | 2768285.0 | 875759.0
+Seattle | Washington | 2633072.0 | 699140.0
+Los Angeles | California | 2563491.0 | 904492.0
+Houston | Texas | 2545688.0 | 984514.0
+Albany | New York | 2442780.0 | 942985.0
+Charlotte | North Carolina | 2395653.0 | 975642.0
+
+### sql/04_business_analysis.sql result #7
+product | units | total_sales | total_profit | margin_pct | avg_price
+Men's Street Footwear | 593320 | 20882624.0 | 8280226.0 | 39.65 | 44.24
+Women's Apparel | 433827 | 17903886.0 | 6865097.0 | 38.34 | 51.6
+Men's Athletic Footwear | 435526 | 15367368.0 | 5184689.0 | 33.74 | 43.78
+Women's Street Footwear | 392269 | 12800281.0 | 4509583.0 | 35.23 | 40.25
+Men's Apparel | 306683 | 12372863.0 | 4476303.0 | 36.18 | 50.32
+Women's Athletic Footwear | 317236 | 10663190.0 | 3897578.0 | 36.55 | 41.14
+
+### sql/04_business_analysis.sql result #8
+gender | category | total_sales | total_profit | margin_pct
+Men | Street Footwear | 20882624.0 | 8280226.0 | 39.65
+Women | Apparel | 17903886.0 | 6865097.0 | 38.34
+Men | Athletic Footwear | 15367368.0 | 5184689.0 | 33.74
+Women | Street Footwear | 12800281.0 | 4509583.0 | 35.23
+Men | Apparel | 12372863.0 | 4476303.0 | 36.18
+Women | Athletic Footwear | 10663190.0 | 3897578.0 | 36.55
+
+### sql/04_business_analysis.sql result #9
+sales_method | transactions | total_sales | total_profit | margin_pct | avg_sale_per_transaction
+In-store | 1740 | 35664375.0 | 12759129.0 | 35.78 | 20497.0
+Outlet | 3017 | 29558549.0 | 10798830.0 | 36.53 | 9797.0
+Online | 4887 | 24767288.0 | 9655518.0 | 38.98 | 5068.0
+
+### sql/04_business_analysis.sql result #10
+year_month | transactions | total_sales | total_profit
+2020-01 | 150 | 1625375.0 | 583001.0
+2020-02 | 114 | 1499799.0 | 520735.0
+2020-03 | 131 | 1766058.0 | 586201.0
+2020-04 | 130 | 2460701.0 | 930129.0
+2020-05 | 95 | 1691801.0 | 587084.0
+2020-06 | 60 | 882982.0 | 229273.0
+2020-07 | 104 | 1714601.0 | 491767.0
+2020-08 | 139 | 1987798.0 | 733892.0
+2020-09 | 96 | 1830444.0 | 711970.0
+2020-10 | 86 | 1083627.0 | 413947.0
+2020-11 | 105 | 862230.0 | 278348.0
+2020-12 | 92 | 802653.0 | 271220.0
+2021-01 | 711 | 5522540.0 | 1931193.0
+2021-02 | 662 | 4610217.0 | 1618538.0
+2021-03 | 671 | 3914853.0 | 1457778.0
+2021-04 | 711 | 4773296.0 | 1825794.0
+2021-05 | 725 | 6358968.0 | 2407541.0
+2021-06 | 665 | 6591755.0 | 2442199.0
+2021-07 | 670 | 7833468.0 | 2913723.0
+2021-08 | 714 | 7228822.0 | 2711252.0
+2021-09 | 728 | 5935702.0 | 2388988.0
+2021-10 | 728 | 5307476.0 | 2093898.0
+2021-11 | 690 | 5923504.0 | 2197205.0
+2021-12 | 667 | 7781543.0 | 2887801.0
+
+### sql/04_business_analysis.sql result #11
+sales_month | avg_sale_per_transaction | margin_pct
+1 | 8302.0 | 35.17
+2 | 7874.0 | 35.01
+3 | 7083.0 | 35.98
+4 | 8602.0 | 38.1
+5 | 9818.0 | 37.2
+6 | 10310.0 | 35.74
+7 | 12336.0 | 35.67
+8 | 10805.0 | 37.38
+9 | 9425.0 | 39.93
+10 | 7851.0 | 39.24
+11 | 8536.0 | 36.48
+12 | 11310.0 | 36.8
+
+### sql/04_business_analysis.sql result #12
+sales_year | sales_quarter | total_sales | total_profit
+2020 | Q1 | 4891231.0 | 1689937.0
+2020 | Q2 | 5035484.0 | 1746486.0
+2020 | Q3 | 5532843.0 | 1937629.0
+2020 | Q4 | 2748510.0 | 963514.0
+2021 | Q1 | 14047609.0 | 5007509.0
+2021 | Q2 | 17724020.0 | 6675535.0
+2021 | Q3 | 20997993.0 | 8013963.0
+2021 | Q4 | 19012523.0 | 7178903.0
+
+### sql/04_business_analysis.sql result #13
+retailer | in_store | outlet | online
+Amazon | 2236625.0 | 2642293.0 | 2890973.0
+Foot Locker | 7652500.0 | 7062643.0 | 7294329.0
+Kohl's | 2956625.0 | 4155627.0 | 3099223.0
+Sports Direct | 5504850.0 | 6819650.0 | 5922600.0
+Walmart | 1641125.0 | 4307767.0 | 1506949.0
+West Gear | 15672650.0 | 4570569.0 | 4053214.0
+
+### sql/04_business_analysis.sql result #14
+product | sales_method | transactions | margin_pct
+Women's Apparel | Online | 815 | 41.89
+Men's Street Footwear | Online | 816 | 40.39
+Men's Street Footwear | Outlet | 504 | 39.56
+Men's Street Footwear | In-store | 290 | 39.24
+Women's Athletic Footwear | Online | 812 | 39.0
+Women's Athletic Footwear | Outlet | 500 | 37.97
+Men's Athletic Footwear | Online | 816 | 37.57
+Women's Apparel | In-store | 290 | 37.42
+Men's Apparel | Outlet | 502 | 37.2
+Women's Street Footwear | Online | 815 | 37.14
+
+### sql/05_advanced_analysis.sql result #1
+region | product | total_sales | sales_rank
+Midwest | Men's Street Footwear | 3832281.0 | 1
+Midwest | Women's Apparel | 2820638.0 | 2
+Northeast | Men's Street Footwear | 5102502.0 | 1
+Northeast | Women's Apparel | 3754308.0 | 2
+South | Women's Apparel | 2960719.0 | 1
+South | Men's Street Footwear | 2844456.0 | 2
+Southeast | Men's Street Footwear | 3601924.0 | 1
+Southeast | Women's Apparel | 3149116.0 | 2
+West | Men's Street Footwear | 5501461.0 | 1
+West | Women's Apparel | 5219105.0 | 2
+
+### sql/05_advanced_analysis.sql result #2
+region | state | total_sales
+Northeast | New York | 6422904.0
+West | California | 6017413.0
+Southeast | Florida | 5928371.0
+South | Texas | 4635975.0
+Midwest | Michigan | 1862543.0
+
+### sql/05_advanced_analysis.sql result #3
+year_month | total_sales | prev_month_sales | mom_growth_pct
+2020-01 | 1625375.0 | None | None
+2020-02 | 1499799.0 | 1625375.0 | -7.7
+2020-03 | 1766058.0 | 1499799.0 | 17.8
+2020-04 | 2460701.0 | 1766058.0 | 39.3
+2020-05 | 1691801.0 | 2460701.0 | -31.2
+2020-06 | 882982.0 | 1691801.0 | -47.8
+2020-07 | 1714601.0 | 882982.0 | 94.2
+2020-08 | 1987798.0 | 1714601.0 | 15.9
+2020-09 | 1830444.0 | 1987798.0 | -7.9
+2020-10 | 1083627.0 | 1830444.0 | -40.8
+2020-11 | 862230.0 | 1083627.0 | -20.4
+2020-12 | 802653.0 | 862230.0 | -6.9
+2021-01 | 5522540.0 | 802653.0 | 588.0
+2021-02 | 4610217.0 | 5522540.0 | -16.5
+2021-03 | 3914853.0 | 4610217.0 | -15.1
+2021-04 | 4773296.0 | 3914853.0 | 21.9
+2021-05 | 6358968.0 | 4773296.0 | 33.2
+2021-06 | 6591755.0 | 6358968.0 | 3.7
+2021-07 | 7833468.0 | 6591755.0 | 18.8
+2021-08 | 7228822.0 | 7833468.0 | -7.7
+2021-09 | 5935702.0 | 7228822.0 | -17.9
+2021-10 | 5307476.0 | 5935702.0 | -10.6
+2021-11 | 5923504.0 | 5307476.0 | 11.6
+2021-12 | 7781543.0 | 5923504.0 | 31.4
+
+### sql/05_advanced_analysis.sql result #4
+year_month | total_sales | cumulative_sales | moving_avg_3m
+2020-01 | 1625375.0 | 1625375.0 | 1625375.0
+2020-02 | 1499799.0 | 3125173.0 | 1562587.0
+2020-03 | 1766058.0 | 4891231.0 | 1630410.0
+2020-04 | 2460701.0 | 7351932.0 | 1908852.0
+2020-05 | 1691801.0 | 9043733.0 | 1972853.0
+2020-06 | 882982.0 | 9926715.0 | 1678495.0
+2020-07 | 1714601.0 | 11641316.0 | 1429795.0
+2020-08 | 1987798.0 | 13629114.0 | 1528460.0
+2020-09 | 1830444.0 | 15459558.0 | 1844281.0
+2020-10 | 1083627.0 | 16543185.0 | 1633956.0
+2020-11 | 862230.0 | 17405415.0 | 1258767.0
+2020-12 | 802653.0 | 18208068.0 | 916170.0
+2021-01 | 5522540.0 | 23730607.0 | 2395807.0
+2021-02 | 4610217.0 | 28340824.0 | 3645136.0
+2021-03 | 3914853.0 | 32255677.0 | 4682536.0
+2021-04 | 4773296.0 | 37028973.0 | 4432789.0
+2021-05 | 6358968.0 | 43387941.0 | 5015706.0
+2021-06 | 6591755.0 | 49979697.0 | 5908007.0
+2021-07 | 7833468.0 | 57813165.0 | 6928064.0
+2021-08 | 7228822.0 | 65041987.0 | 7218015.0
+2021-09 | 5935702.0 | 70977689.0 | 6999331.0
+2021-10 | 5307476.0 | 76285166.0 | 6157334.0
+2021-11 | 5923504.0 | 82208670.0 | 5722228.0
+2021-12 | 7781543.0 | 89990213.0 | 6337508.0
+
+### sql/05_advanced_analysis.sql result #5
+retailer | total_sales | pct_of_total | cumulative_pct
+West Gear | 24296433.0 | 27.0 | 27.0
+Foot Locker | 22009472.0 | 24.46 | 51.46
+Sports Direct | 18247100.0 | 20.28 | 71.73
+Kohl's | 10211475.0 | 11.35 | 83.08
+Amazon | 7769891.0 | 8.63 | 91.71
+Walmart | 7455841.0 | 8.29 | 100.0
+
+### sql/05_advanced_analysis.sql result #6
+sales_year | retailer | total_sales | year_rank
+2020 | West Gear | 9029927.0 | 1
+2020 | Foot Locker | 4287681.0 | 2
+2020 | Walmart | 3288500.0 | 3
+2020 | Sports Direct | 1526110.0 | 4
+2020 | Kohl's | 75850.0 | 5
+2021 | Foot Locker | 17721792.0 | 1
+2021 | Sports Direct | 16720990.0 | 2
+2021 | West Gear | 15266507.0 | 3
+2021 | Kohl's | 10135625.0 | 4
+2021 | Amazon | 7769891.0 | 5
+2021 | Walmart | 4167341.0 | 6
+
+### sql/05_advanced_analysis.sql result #7
+product | margin_2020 | margin_2021 | change_pp
+Women's Apparel | 32.12 | 39.87 | 7.75
+Men's Athletic Footwear | 29.44 | 34.86 | 5.42
+Women's Street Footwear | 33.56 | 35.69 | 2.13
+Women's Athletic Footwear | 35.09 | 36.97 | 1.88
+Men's Apparel | 36.85 | 36.0 | -0.85
+Men's Street Footwear | 41.14 | 39.32 | -1.81
+
+### sql/05_advanced_analysis.sql result #8
+city_tier | cities | tier_sales | avg_sales_per_city
+Tier 1 (top 25%) | 14 | 37767461.0 | 2697676.0
+Tier 2 | 14 | 26019044.0 | 1858503.0
+Tier 3 | 13 | 15393312.0 | 1184101.0
+Tier 4 (bottom 25%) | 13 | 10810396.0 | 831569.0
+
+### sql/05_advanced_analysis.sql result #9
+state | total_sales | vs_state_average
+New York | 6422904.0 | 3561270.0
+California | 6017413.0 | 3155779.0
+Florida | 5928371.0 | 3066737.0
+Texas | 4635975.0 | 1774340.0
+South Carolina | 2928564.0 | 66929.0
+Washington | 2633072.0 | -228562.0
+North Carolina | 2395653.0 | -465981.0
+Louisiana | 2375078.0 | -486556.0
+Hawaii | 2228246.0 | -633389.0
+Virginia | 2157504.0 | -704130.0
+Oregon | 2134967.0 | -726667.0
+Colorado | 2099654.0 | -761981.0
+Nevada | 2085851.0 | -775783.0
+New Mexico | 1986502.0 | -875133.0
+Idaho | 1927688.0 | -933946.0
+Georgia | 1899747.0 | -961888.0
+Michigan | 1862543.0 | -999091.0
+Wyoming | 1857752.0 | -1003883.0
+Ohio | 1848458.0 | -1013176.0
+Tennessee | 1806744.0 | -1054890.0
+
+### sql/05_advanced_analysis.sql result #10
+retailer | state | product | sales_method | units_sold | total_sales | operating_margin
+West Gear | California | Men's Athletic Footwear | Outlet | 975 | 58500.000000000015 | 0.15
+West Gear | California | Men's Athletic Footwear | Outlet | 925 | 64750.0 | 0.2
+West Gear | California | Men's Athletic Footwear | Outlet | 925 | 55500.000000000015 | 0.15
+West Gear | California | Women's Apparel | Outlet | 875 | 70000.0 | 0.2
+West Gear | California | Men's Athletic Footwear | Outlet | 875 | 56875.0 | 0.2
+West Gear | California | Men's Athletic Footwear | Outlet | 875 | 52500.000000000015 | 0.15
+West Gear | California | Men's Athletic Footwear | Outlet | 875 | 52500.000000000015 | 0.15
+West Gear | California | Women's Apparel | Outlet | 800 | 56000.0 | 0.1
+Kohl's | California | Women's Apparel | Outlet | 800 | 52000.0 | 0.2
+West Gear | Texas | Men's Athletic Footwear | Outlet | 775 | 38750.0 | 0.2
+West Gear | California | Women's Apparel | Outlet | 775 | 38750.0 | 0.15
+West Gear | California | Women's Apparel | Outlet | 775 | 62000.0 | 0.15
+West Gear | California | Women's Apparel | Outlet | 775 | 54250.0 | 0.1
+West Gear | California | Women's Apparel | Outlet | 775 | 54250.0 | 0.1
+West Gear | California | Men's Athletic Footwear | Outlet | 725 | 36250.0 | 0.2
+
+### sql/05_advanced_analysis.sql result #11
+year_month | sales_year | sales_month | transactions | units | total_sales | total_profit | margin_pct
+2020-01 | 2020 | 1 | 150 | 48333 | 1625374.6 | 583000.54 | 35.87
+2020-02 | 2020 | 2 | 114 | 37846 | 1499798.8 | 520735.44 | 34.72
+2020-03 | 2020 | 3 | 131 | 46972 | 1766057.7 | 586200.63 | 33.19
+2020-04 | 2020 | 4 | 130 | 54709 | 2460700.6 | 930129.33 | 37.8
+2020-05 | 2020 | 5 | 95 | 35705 | 1691801.4 | 587084.2 | 34.7
